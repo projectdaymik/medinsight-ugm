@@ -15,7 +15,6 @@ import {
 import { UserProfile, UserRole } from '../types/medinsight';
 
 const SK_PDF_PATH =
- const SK_PDF_PATH =
   `${import.meta.env.BASE_URL}assets/aistudio/SK_Direktur_-_Kebijakan_Pengisian___Batas_Waktu_RME__RSIA_Kasih_Ibu__aa89...pdf`;
 
 interface SkKebijakanRmeViewProps {
