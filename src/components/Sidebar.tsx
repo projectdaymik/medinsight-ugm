@@ -297,7 +297,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           <div className="h-16 px-4 border-b border-white/10 flex items-center gap-2.5">
             <div className="w-12 h-12 flex items-center justify-center shrink-0">
               <img
-                src="/assets/aistudio/Logo_a14e807e.png"
+                src="assets/aistudio/Logo_a14e807e.png"
                 alt="Logo MedInsight"
                 className="w-12 h-12 object-contain scale-115 drop-shadow-[0_2px_8px_rgba(56,189,248,0.28)]"
               />
