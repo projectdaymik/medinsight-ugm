@@ -448,7 +448,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLogin }) => {
           <div className="flex items-center gap-4 sm:gap-5">
             <div className="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center shrink-0 bg-transparent">
               <img
-                src="/assets/aistudio/Logo_a14e807e.png"
+                src={`${import.meta.env.BASE_URL}assets/aistudio/Logo_a14e807e.png`}
                 alt="Logo MedInsight"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-contain bg-transparent animate-logo-glow"
