@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 45%, #e0f2fe 100%);
+    color: #0f172a;
+  }
+}
+
+.font-mono-numbers {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "zero" 0;
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/65 backdrop-blur-xl border border-white/80 rounded-2xl shadow-[0_8px_30px_-8px_rgba(30,64,175,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)];
+  }
+
+  .glass-panel-interactive {
+    @apply bg-white/65 backdrop-blur-xl border border-white/80 rounded-2xl shadow-[0_8px_30px_-8px_rgba(30,64,175,0.14),inset_0_1px_1px_rgba(255,255,255,0.9)] hover:bg-white/80 hover:border-blue-300/80 hover:shadow-[0_12px_32px_-8px_rgba(37,99,235,0.22),inset_0_1px_1px_rgba(255,255,255,0.95)] transition-all duration-200;
+  }
+
+  .glass-header {
+    @apply bg-white/55 backdrop-blur-2xl border-b border-white/80 shadow-[0_4px_24px_-8px_rgba(30,64,175,0.1),inset_0_-1px_0_rgba(147,197,253,0.3)];
+  }
+
+  .glass-subsurface {
+    @apply bg-blue-500/[0.06] backdrop-blur-md border border-blue-200/60;
+  }
+
+  .glass-segmented {
+    @apply bg-blue-900/[0.06] backdrop-blur-md border border-blue-200/50 p-1 rounded-xl;
+  }
+
+  .glass-input {
+    @apply bg-white/70 backdrop-blur-md border border-blue-200/80 rounded-xl text-slate-900 placeholder:text-slate-400 focus:bg-white/95 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none transition-all duration-200;
+  }
+
+  .glass-btn-primary {
+    @apply bg-gradient-to-r from-blue-600/95 via-blue-500/95 to-sky-500/95 hover:from-blue-600 hover:to-sky-500 text-white border border-sky-300/50 rounded-xl shadow-[inset_0_1px_1px_rgba(255,255,255,0.45),0_6px_18px_-4px_rgba(37,99,235,0.38)] backdrop-blur-md transition-all duration-200;
+  }
+
+  .glass-btn-secondary {
+    @apply bg-white/70 hover:bg-white/95 text-blue-950 border border-blue-200/80 hover:border-blue-300 rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_10px_-3px_rgba(30,64,175,0.1)] backdrop-blur-md transition-all duration-200;
+  }
+
+  .glass-modal {
+    @apply bg-white/88 backdrop-blur-2xl border border-white/95 rounded-2xl shadow-[0_24px_64px_-12px_rgba(10,25,49,0.35),inset_0_1px_1px_rgba(255,255,255,0.95)];
+  }
+}
+
+/* Custom subtle blue-tinted scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 99, 235, 0.48);
+}
+
+@keyframes auraFloatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.05);
+  }
+}
+
+@keyframes auraFloatReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 16px, 0) scale(1.04);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(12px, -22px, 0) rotate(20deg);
+  }
+}
+
+@keyframes floatDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-12deg);
+  }
+  50% {
+    transform: translate3d(-18px, 20px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes pulseRingSoft {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes dashFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -120;
+  }
+}
+
+@keyframes spinUltraSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes logoBreathingGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.22));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(56, 189, 248, 0.5)) drop-shadow(0 0 36px rgba(56, 189, 248, 0.25));
+  }
+}
+
+@keyframes brandTextShimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  42% {
+    background-position: 0% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.animate-aura-slow {
+  animation: auraFloatSlow 16s ease-in-out infinite;
+}
+
+.animate-aura-reverse {
+  animation: auraFloatReverse 20s ease-in-out infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 9s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatDriftAlt 11s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRingSoft 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-dash-flow {
+  animation: dashFlow 9s linear infinite;
+}
+
+.animate-spin-ultra-slow {
+  animation: spinUltraSlow 65s linear infinite;
+}
+
+.animate-logo-glow {
+  animation: logoBreathingGlow 3.5s ease-in-out infinite;
+  will-change: filter;
+}
+
+.text-brand-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 40%,
+    #67e8f9 47%,
+    #ffffff 50%,
+    #7dd3fc 53%,
+    #ffffff 60%,
+    #ffffff 100%
+  );
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: brandTextShimmer 4.5s ease-in-out infinite;
+  will-change: background-position;
+}
+
+.bg-login-mesh {
+  background-color: #050d21;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 12% 14%, rgba(29, 78, 216, 0.42), transparent 62%),
+    radial-gradient(ellipse 65% 55% at 88% 18%, rgba(13, 148, 136, 0.28), transparent 60%),
+    radial-gradient(ellipse 70% 65% at 82% 86%, rgba(56, 189, 248, 0.24), transparent 60%),
+    radial-gradient(ellipse 60% 55% at 18% 88%, rgba(67, 56, 202, 0.34), transparent 62%),
+    linear-gradient(145deg, #06122c 0%, #0b224d 48%, #071936 100%);
+}
+
+.bg-login-grid {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.065) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+}
+
+.bg-dashboard-canvas {
+  background-color: #eef5ff;
+  background-image:
+    radial-gradient(ellipse 70% 55% at 8% 6%, rgba(96, 165, 250, 0.32), transparent 62%),
+    radial-gradient(ellipse 58% 52% at 92% 10%, rgba(45, 212, 191, 0.22), transparent 58%),
+    radial-gradient(ellipse 62% 55% at 52% 42%, rgba(255, 255, 255, 0.72), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 86% 88%, rgba(129, 140, 248, 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 50% at 18% 88%, rgba(56, 189, 248, 0.24), transparent 60%),
+    linear-gradient(135deg, #dfeeff 0%, #f3f8ff 46%, #e3f5f8 100%);
+}
+
+.bg-dashboard-pattern {
+  background-image:
+    radial-gradient(rgba(37, 99, 235, 0.085) 1px, transparent 1px),
+    linear-gradient(to right, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(13, 148, 136, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px, 112px 112px, 112px 112px;
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 45%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 45%, #000 45%, transparent 100%);
+}
+
+.bg-sidebar-mesh {
+  background-color: #061228;
+  background-image:
+    radial-gradient(ellipse 110% 42% at 20% 4%, rgba(56, 189, 248, 0.24), transparent 65%),
+    radial-gradient(ellipse 95% 38% at 100% 42%, rgba(20, 184, 166, 0.17), transparent 64%),
+    radial-gradient(ellipse 100% 45% at 10% 82%, rgba(79, 70, 229, 0.24), transparent 65%),
+    linear-gradient(175deg, rgba(14, 35, 72, 0.96) 0%, rgba(9, 24, 52, 0.95) 52%, rgba(6, 16, 37, 0.98) 100%);
+}
+
+.bg-sidebar-grid {
+  background-image:
+    linear-gradient(to right, rgba(147, 197, 253, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 253, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.85) 50%, rgba(0, 0, 0, 0.35) 100%);
+}

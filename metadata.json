@@ -1,0 +1,8 @@
+{
+  "name": "random",
+  "description": "Platform Manajemen Mutu Rumah Sakit, Audit Rekam Medis STARKES, Validasi Koding ICD-10/ICD-9, dan Analisis Geospasial Maternal-Perinatal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
